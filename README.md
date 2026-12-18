@@ -2,18 +2,18 @@
 
 A developer advocate, technical writer, and AI engineer's portfolio: positioning,
 proof, services, case studies, speaking, and a single conversion path to `/contact`.
-Server-rendered, with no client-side framework.
+Statically generated, with no client-side framework.
 
 ## Tech stack
 
-- **Backend:** Python / Flask (server-rendered HTML, no build step)
-- **Hosting:** Vercel (`@vercel/python` serverless runtime)
+- **Site:** Python-generated static HTML served from Vercel's CDN
+- **Contact form:** Small Flask serverless function using Resend
 
 ## Project structure
 
 ```
 api/
-  index.py          Flask app: routes, /sitemap.xml, /robots.txt, /media, /og.jpg, 404
+  contact.py        Serverless contact-form endpoint
   theme.py          Design system: tokens + the full stylesheet
   seo.py            Per-page metadata, canonical/OG/Twitter tags, JSON-LD builders
   shell.py          Full-document shell (head, nav, main, footer)
@@ -21,8 +21,9 @@ api/
   content.py        The content model. Edit this to add work, case studies, etc.
   pages_*.py        One module per page group (home, work, services, about, insights, contact)
   photo_data.py     Base-64 profile photo (served by /media/praise.jpg and /og.jpg)
+build_static.py     Generates the public pages, sitemap, robots file, and media
 requirements.txt
-vercel.json         Routes everything to api/index.py
+vercel.json         Builds the static site and configures the contact function
 ```
 
 ## Routes
@@ -42,7 +43,8 @@ To change the canonical domain, edit `SITE_URL` in `api/seo.py`.
 
 ```bash
 pip install -r requirements.txt
-python -m flask --app api/index.py run --port 5000
+python build_static.py
+python -m http.server 5000 --directory public
 ```
 
 ## Contact form delivery

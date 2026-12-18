@@ -426,10 +426,18 @@ PROCESS = [
 # ------------------------------------------------------------------ media / social
 
 VIDEOS = [
-    {"id": "bJuibUsvf2s", "title": "AI From Scratch"},
-    {"id": "1YDNWFDSLgU", "title": "AI From Scratch"},
-    {"id": "NiWYwSMqETk", "title": "Run LLMs Locally with Docker Model Runner"},
-    {"id": "I8-74gSKQ80", "title": "20 AI Terms You Need to Understand"},
+    {
+        "id": "VMNI1sekDx4",
+        "title": "How Neural Networks Learn: Backpropagation Explained with PyTorch",
+    },
+    {
+        "id": "I3C5fv1k0A8",
+        "title": "Build a RAG Application with Python and Streamlit",
+    },
+    {
+        "id": "oI4llQrDuqk",
+        "title": "Build a Semantic Search Engine in Python",
+    },
 ]
 YOUTUBE_CHANNEL = "https://www.youtube.com/channel/UCwVDq2mG2FuNCRzAf-ypLvg"
 

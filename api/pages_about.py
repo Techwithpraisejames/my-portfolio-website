@@ -23,9 +23,12 @@ def render() -> str:
         f'<li><a href="{s["url"]}" rel="noopener">{esc(s["name"])}</a></li>' for s in SOCIALS
     )
     videos = "".join(
-        f'<iframe src="https://www.youtube.com/embed/{v["id"]}" title="{esc(v["title"])}" '
-        f'loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>'
-        for v in VIDEOS[:4]
+        f'<a class="video-card" href="https://youtu.be/{v["id"]}" rel="noopener" '
+        f'aria-label="Watch {esc(v["title"])} on YouTube">'
+        f'<span class="video-card__image"><img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" '
+        f'width="480" height="360" loading="lazy" alt=""><span class="video-card__play" '
+        f'aria-hidden="true">▶</span></span><span class="video-card__title">{esc(v["title"])}</span></a>'
+        for v in VIDEOS
     )
     body = f"""
 <section class="section">
